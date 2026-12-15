@@ -1,6 +1,7 @@
 # Previsão hierárquica de casos de dengue em Pernambuco
  
-Código do Trabalho de Conclusão de Curso *[PREENCHER: título oficial]* (UPE, Garanhuns), de Eric Carvalho Herculano, orientado pelo Prof. Eraylson Galdino da Silva.
+Código do Trabalho de Conclusão de Curso *Previsão de casos de dengue em Pernambuco: uma implementação hierárquica
+* (UPE, Garanhuns), de Eric Carvalho Herculano, orientado pelo Prof. Eraylson Galdino da Silva.
  
 O trabalho compara três estratégias de previsão dos casos mensais de dengue em Pernambuco, organizados em uma hierarquia de três níveis: **Estado (1) → mesorregiões (5) → municípios (185)**, num total de 191 séries.
  
@@ -12,10 +13,9 @@ O trabalho compara três estratégias de previsão dos casos mensais de dengue e
  
 ## Dados
  
-- **Fonte:** casos de dengue do DATASUS, de 2007 a 2025. *[PREENCHER: sistema e tabela consultados, filtros, definição de caso, variável de data e data da consulta]*
+- **Fonte:** casos de dengue do DATASUS, de 2007 a 2025.
 - **Arquivo de entrada:** `data/dataset.csv`, com as colunas `data` (mês), `municipio`, `mesorregiao` e `casos`, uma linha por município e mês. O arquivo já traz todos os pares município-mês, com zero onde não houve notificação.
 - **Tratamento** (`01_prepare_data.py`): remove 2008 (sem notificação, zero em todas as linhas) e 2026 (registros incompletos por atraso de notificação); soma os casos de linhas repetidas com a mesma data, município e mesorregião; verifica que cada município pertence a uma única mesorregião e que não faltam meses.
-- *[PREENCHER: se os dados puderem ser redistribuídos, indique onde ficam; caso contrário, explique como recriar o `dataset.csv`.]*
  
 ## Requisitos
  
@@ -29,7 +29,7 @@ O trabalho compara três estratégias de previsão dos casos mensais de dengue e
 | HierarchicalForecast | 1.5.1 |
 | NeuralForecast | 3.2.2 |
  
-- Também são usados `pandas`, `numpy`, `pyarrow`, `scikit-learn`, `lightgbm`, `prophet`, `scipy` e `matplotlib`. As versões exatas estão em `requirements.txt`. *[PREENCHER: gere com `pip freeze > requirements.txt`]*
+- Também são usados `pandas`, `numpy`, `pyarrow`, `scikit-learn`, `lightgbm`, `prophet`, `scipy` e `matplotlib`. As versões exatas estão em `requirements.txt`.
  
 ```bash
 python -m venv .venv
@@ -84,7 +84,7 @@ MAE, RMSE, MASE e RMSSE, em cada nível e em cada janela. O MASE e o RMSSE usam 
  
 - **Estado:** métricas calculadas por janela, depois média e desvio-padrão entre as cinco janelas.
 - **Mesorregiões e municípios:** valores agrupados sobre todas as séries, meses e janelas.
-- **Denominador zero:** quando a escala de uma série no treino é zero (série sem variação sazonal), o erro escalado vira NaN e a observação é ignorada nas médias. *[PREENCHER: número de séries afetadas por janela]*
+- **Denominador zero:** quando a escala de uma série no treino é zero (série sem variação sazonal), o erro escalado vira NaN e a observação é ignorada nas médias.
 - MAPE e sMAPE não são usadas, porque 49,6% das observações municipais são zero.
  
 ## Saídas
@@ -106,8 +106,8 @@ Gravadas em `OUT_DIR`:
 ## Reprodutibilidade
  
 - Semente aleatória 42 em todas as etapas.
-- A execução é em CPU. Os modelos neurais (NHITS) podem variar ligeiramente entre máquinas ou versões de bibliotecas. *[PREENCHER: confirmar]*
-- Tempo aproximado de execução: *[PREENCHER]*.
+- A execução é em CPU. Os modelos neurais (NHITS) podem variar ligeiramente entre máquinas ou versões de bibliotecas.
+- Tempo aproximado de execução: *2 horas*.
  
 ## Estrutura do projeto
  
